@@ -13,7 +13,7 @@
   --amber:#D07A15; --amber-wash:#FDF3E6;
   --green:#238A63; --green-wash:#E7F4EE;
   --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
-  --sh-1:0 1px 2px rgba(20,26,34,.05),0 1px 3px rgba(20,26,34,.04);
+  --sh-1:0 1px 2px rgba(20,26,34,.06),0 2px 6px rgba(20,26,34,.05);
   --sh-2:0 2px 6px rgba(20,26,34,.06),0 8px 24px rgba(20,26,34,.07);
   --sh-3:0 14px 44px rgba(20,26,34,.16);
 }
@@ -40,11 +40,12 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;backgrou
 .step:hover{background:var(--canvas);color:var(--ink-2)}
 .step.on{background:var(--wash);color:var(--brand-d);font-weight:600}
 .step .i{width:18px;height:18px;border-radius:50%;font-size:11px;flex:none;
-  display:grid;place-items:center;background:var(--line);color:var(--ink-3);font-variant-numeric:tabular-nums}
+  display:grid;place-items:center;background:#fff;color:var(--ink-2);border:1px solid var(--rule,#CFD6DE);font-variant-numeric:tabular-nums}
 .step.on .i{background:var(--brand);color:#fff}
 .link{width:12px;height:1px;background:var(--line);flex:none}
 .chip{font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap;
   background:var(--amber-wash);color:var(--amber);font-weight:500;flex:none}
+.chip.alt{background:var(--canvas);color:var(--ink-3)}
 
 /* 舞台：每屏撑满 */
 .stage{flex:1;min-height:0;padding:20px 24px;display:flex;justify-content:center;align-items:stretch}
@@ -76,7 +77,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;backgrou
 
 .tile{background:var(--surface);border-radius:11px;padding:12px 14px;box-shadow:var(--sh-1)}
 .tile .k{font-size:12.5px;color:var(--ink-3)}
-.tile .v{font-size:24px;font-weight:600;letter-spacing:-.01em;margin-top:2px;line-height:1.2}
+.tile .v{font-size:26px;font-weight:600;letter-spacing:-.01em;margin-top:2px;line-height:1.2}
 .tile .v small{font-size:13px;font-weight:400;color:var(--ink-3);margin-left:3px}
 .tile .m{font-size:12px;color:var(--ink-3);margin-top:2px;line-height:1.5}
 
@@ -178,6 +179,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;backgrou
   display:grid;place-items:center;font-size:29px;font-weight:600;box-shadow:0 5px 16px rgba(0,0,0,.4);
   transition:transform .36s cubic-bezier(.2,.8,.3,1),box-shadow .3s,background .3s}
 .pc.up{transform:translateY(-20px) scale(1.05);box-shadow:0 16px 30px rgba(47,111,208,.5);background:#fff}
+.pc.in{transform:translateY(-104px) scale(.42);opacity:0;box-shadow:none}
 .pc.no{background:#FBEEDD;animation:sk .36s}
 @keyframes sk{25%{transform:translate(-5px,-20px)}75%{transform:translate(5px,-20px)}}
 .tcap{color:#7E8A99;font-size:12.5px;margin-top:11px}
@@ -284,8 +286,8 @@ svg .ax{fill:var(--ink-3);font-size:11px}
 .ev{display:grid;grid-template-columns:1fr auto;gap:16px;padding:11px 11px;border-radius:9px;align-items:center}
 .ev + .ev{border-top:1px solid var(--line-2)}
 .ev .n{font-size:14.5px;font-weight:600}
-.ev .l{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.6}
-.ev .l b{color:var(--ink-2);font-weight:500}
+.ev .l{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.65}
+.ev .l b{color:var(--amber);font-weight:600}
 .ev .s{font-size:11.5px;color:var(--ink-3);margin-top:3px}
 .ev-r{display:flex;align-items:center;gap:10px;flex:none}
 .ev.sel{background:var(--wash)}
@@ -388,6 +390,7 @@ svg .ax{fill:var(--ink-3);font-size:11px}
   <div class="logo"><span class="mk">初</span>
     <span class="nm">初语</span><span class="sub">中文分层阅读支持系统</span></div>
   <div class="flow" id="flow"></div>
+  <span class="chip alt">同一名儿童 · 同一周</span>
   <span class="chip">模拟数据</span>
 </div>
 
@@ -402,11 +405,9 @@ svg .ax{fill:var(--ink-3);font-size:11px}
      <div class="nbar"><h3>本周确认</h3><div class="s">大二班 · <span id="leftN">3</span> 名待确认</div></div>
      <div class="pbody" id="pbody"></div>
      <div class="sheet" id="sheet">
-       <h4>补充一句</h4><div class="h">按平时说话的方式讲就行，不用挑词</div>
-       <button class="opt">今天又把“部”和“陪”认混了</button>
-       <button class="opt">念儿歌跟不上，前面还没说完就跳过去</button>
-       <button class="opt">看图说名字很慢，想半天才说得出来</button>
-       <div class="mic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg><span>也可以按住说话</span></div>
+       <h4 id="shTitle">补充一句</h4><div class="h" id="shHint">按平时说话的方式讲就行，不用挑词</div>
+       <div id="shOpts"></div>
+       <div class="mic" id="shMic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg><span>也可以按住说话</span></div>
      </div>
    </div></div>
   </div>
@@ -461,14 +462,16 @@ svg .ax{fill:var(--ink-3);font-size:11px}
         <circle id="ring" cx="160" cy="100" r="26" fill="none" stroke="#2F6FD0" stroke-width="4.5"
                 stroke-linecap="round" stroke-dasharray="164" stroke-dashoffset="126" opacity=".45" transform="rotate(-90 160 100)"/>
         <circle cx="160" cy="100" r="9" fill="#2F6FD0" id="core" opacity=".3"/>
-        <g fill="#B9C2CC"><circle cx="133" cy="165" r="3.1"/><circle cx="146.5" cy="165" r="3.1"/>
-          <circle cx="160" cy="165" r="3.1"/><circle cx="173.5" cy="165" r="3.1"/><circle cx="187" cy="165" r="3.1"/>
-          <rect x="122" y="176" width="76" height="6" rx="3" opacity=".5"/></g>
+        <g fill="#B9C2CC"><circle cx="122" cy="150" r="2.8"/><circle cx="134" cy="150" r="2.8"/>
+          <circle cx="146" cy="150" r="2.8"/><circle cx="158" cy="150" r="2.8"/><circle cx="170" cy="150" r="2.8"/>
+          <circle cx="182" cy="150" r="2.8"/><circle cx="194" cy="150" r="2.8"/></g>
+        <rect x="104" y="162" width="112" height="18" rx="9" fill="#151B23"/>
+        <rect id="slot" x="108" y="166" width="104" height="10" rx="5" fill="#2F6FD0" opacity=".2"/>
         <defs><linearGradient id="g1" x1="66" y1="40" x2="254" y2="192">
           <stop stop-color="#fff"/><stop offset="1" stop-color="#C6D0DC"/></linearGradient></defs>
       </svg>
       <div class="tray" id="tray"></div>
-      <div class="tcap">实体部件卡 · 从托盘拾取</div>
+      <div class="tcap">从托盘拾取部件卡，放入设备前方的卡槽</div>
     </div></div>
     <div style="display:flex;gap:10px;flex:none">
       <button class="btn" id="play">播放一次交互</button>
@@ -521,7 +524,7 @@ svg .ax{fill:var(--ink-3);font-size:11px}
         <span class="s">离开设备的全部内容</span></div>
       <div class="bd" style="padding-top:8px">
         <table class="evt">
-          <tr><td class="t num">00:04</td><td class="e">任务呈现</td><td class="p">部件正字法 · 声旁匹配</td></tr>
+          <tr><td class="t num">00:04</td><td class="e">任务呈现</td><td class="p">部件正字法 · 声旁干扰</td></tr>
           <tr><td class="t num">00:09</td><td class="e">拾取</td><td class="p">放入部件卡 阝</td></tr>
           <tr><td class="t num">00:11</td><td class="e">判定</td><td class="p">错误 · 声旁干扰</td></tr>
           <tr><td class="t num">00:19</td><td class="e">判定</td><td class="p">正确 · 反应时 4.2 秒</td></tr>
@@ -566,7 +569,7 @@ svg .ax{fill:var(--ink-3);font-size:11px}
     <div class="tiles">
       <div class="tile"><div class="k">本周练习完成</div><div class="v num">31<small>/ 35 次</small></div><div class="m">完成率 88.6%</div></div>
       <div class="tile"><div class="k">教师确认</div><div class="v num">3<small>/ 3</small></div><div class="m">本周已全部完成</div></div>
-      <div class="tile"><div class="k">设备在用</div><div class="v num">2<small>台</small></div><div class="m">周利用率 45%</div></div>
+      <div class="tile"><div class="k">设备在用</div><div class="v num">2<small>台</small></div><div class="m">周占用 504 分钟，利用率 24%</div></div>
       <div class="tile"><div class="k">达到判定节点</div><div class="v num">1<small>名</small></div><div class="m">待园方处理</div></div>
     </div>
 
@@ -615,7 +618,7 @@ svg .ax{fill:var(--ink-3);font-size:11px}
       <div class="sp"></div>
       <span class="pill g"><span class="d"></span>剂量达标</span>
       <button class="btn sm sec">练习记录</button>
-      <button class="btn sm">生成转介说明</button>
+      <button class="btn sm" id="actBtn">导出本阶段记录</button>
     </div>
 
     <div class="g-top" style="display:grid;grid-template-columns:1.55fr 1fr;gap:13px;flex:none">
@@ -699,13 +702,12 @@ svg .ax{fill:var(--ink-3);font-size:11px}
     <div class="card flexy" style="flex:1">
       <div class="bd" id="evList" style="padding:5px 7px"></div>
       <div style="padding:11px 18px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3);line-height:1.7;flex:none">
-        以上为该错误模式下清单内的全部做法，共 5 条，其中证据充分 3 条、证据有限 2 条。
-        另有 2 条因被专业文献列为缺乏证据支持而不进入清单。
+        该错误模式下清单内共 5 条做法，证据充分 3 条、证据有限 2 条，全部列于上方。
       </div>
     </div>
     <div class="decl">
       <b>本系统不作出评价结论；不作出诊断或疑似诊断判断；不向家长输出风险等级；不推荐处置方案。</b>
-      系统只呈现记录与文献做法，选择由教师作出。已被专业文献列为缺乏证据支持的做法（有色滤镜、行为视光学取向、以改善阅读为目的的纯工作记忆训练）不进入呈现范围。
+      有色滤镜、行为视光学取向、以改善阅读为目的的纯工作记忆训练三类做法，因被专业文献列为缺乏证据支持，不进入清单。
     </div>
   </div>
  </div>
@@ -781,7 +783,7 @@ const VIEWS=[
  {t:"儿童端",cue:"设备出声提问，孩子从托盘拾卡作答。无连续画面，无拾音器件。",ref:"商业计划书 3.2"},
  {t:"园所端",cue:"园长要的是一眼看完，以及一键导出检查材料。",ref:"商业计划书 3.4"},
  {t:"儿童档案",cue:"把智能生成关掉，配比当场退回平均分配。",ref:"商业计划书 表 12"},
- {t:"可参考做法",cue:"系统摆出证据，教师作出选择。这一屏是医疗器械边界的答案。",ref:"商业计划书 7.1"},
+ {t:"可参考做法",cue:"系统摆出证据，选择权留给教师。这一屏决定了产品不落入医疗器械管理。",ref:"商业计划书 7.1"},
  {t:"家长端",cue:"家长收到的全文里没有风险、等级、诊断。右侧是对文本的即时检索。",ref:"商业计划书 3.3"},
 ];
 let cur=0;
@@ -816,10 +818,10 @@ const KIDS=[
   k1:"汉字部件正字法",k2:"声旁干扰",pair:["部","陪"],cnt:7},
  {n:"王一诺",c:"C-052",w:6,d:"3 / 4",dose:"n",
   sum:'本周完成 <b>3 次</b>，少于计划的 4 次。复述四字词组时后两个字容易漏掉，本周 2 次。',
-  k1:"语音工作记忆",k2:"序列保持不足",seq:"四字词组",cnt:3},
+  k1:"语音工作记忆",k2:"序列保持不足",seq:"四字词组",cnt:3,short:true},
  {n:"张念安",c:"C-061",w:4,d:"2 / 4",dose:"a",
-  sum:'本周完成 <b>2 次</b>，低于计划。看图命名的平均反应时较上周变长。',
-  k1:"快速命名",k2:"提取速度偏慢",seq:"常见物品类",cnt:5},
+  sum:'本周完成 <b>2 次</b>，低于计划。听音选卡的平均反应时较上周变长。',
+  k1:"快速命名",k2:"提取速度偏慢",seq:"常见物品类",cnt:5,short:true},
 ];
 let done=0,t0=null,tid=null;
 function startWatch(){
@@ -836,29 +838,44 @@ $("#pbody").innerHTML=KIDS.map(function(k,i){
   return '<div class="crow" id="cr'+i+'">'
     +'<div class="crow-h"><span class="av">'+k.n[0]+'</span>'
     +'<span><span class="nm">'+k.n+'</span><div class="mt">'+k.c+' · 第 '+k.w+' 周</div></span>'
-    +'<span class="sp"></span><span class="pill '+k.dose+'">'+k.d+'</span></div>'
+    +'<span class="sp"></span><span class="pill '+k.dose+'">练习 '+k.d+'</span></div>'
     +'<div class="sum">'+k.sum+'</div>'
     +'<div class="crow-f"><span class="sp"></span>'
+    +(k.short?'<button class="btn xs sec" data-why="'+i+'">说明原因</button>':'')
     +'<button class="btn xs sec" data-add="'+i+'">补充一句</button>'
     +'<button class="btn xs" data-ok="'+i+'">确认</button></div></div>';
 }).join("");
-$$("[data-add]").forEach(function(b){b.onclick=function(){
-  sheetFor=+b.dataset.add;startWatch();$("#sheet").classList.add("up")}});
+$$("[data-add]").forEach(function(b){b.onclick=function(){openSheet("add",+b.dataset.add)}});
+$$("[data-why]").forEach(function(b){b.onclick=function(){openSheet("why",+b.dataset.why)}});
 $$("[data-ok]").forEach(function(b){b.onclick=function(){confirmKid(+b.dataset.ok)}});
 }
-let sheetFor=0;
-const SUP=["部件正字法 · 声旁干扰","语音工作记忆 · 序列保持不足","快速命名 · 提取速度偏慢"];
-$$(".opt").forEach(function(o,oi){o.onclick=function(){
+let sheetFor=0,sheetMode="add";
+const SUP_OPTS=["今天又把“部”和“陪”认混了","念儿歌跟不上，前面还没说完就跳过去","看图说名字很慢，想半天才说得出来"];
+const WHY_OPTS=["园所活动调整，当次未安排","儿童当天缺勤","儿童当次拒绝参与","设备排期冲突"];
+function openSheet(mode,i){
+  sheetMode=mode;sheetFor=i;startWatch();
+  const add=mode==="add";
+  $("#shTitle").textContent=add?"补充一句":"这一周为什么没做满";
+  $("#shHint").textContent=add?"按平时说话的方式讲就行，不用挑词"
+    :"剂量记录要能解释，未达标的原因决定后续判定怎么读这段数据";
+  $("#shMic").style.display=add?"":"none";
+  $("#shOpts").innerHTML=(add?SUP_OPTS:WHY_OPTS)
+    .map(function(t,k){return '<button class="opt" data-oi="'+k+'">'+t+'</button>'}).join("");
+  $$("#shOpts .opt").forEach(function(o){o.onclick=function(){pickOpt(+o.dataset.oi)}});
+  $("#sheet").classList.add("up");
+}
+function pickOpt(oi){
   $("#sheet").classList.remove("up");
   const row=$("#cr"+sheetFor);
   if(!row||row.classList.contains("gone"))return;
   let tag=row.querySelector(".supp");
-  if(!tag){
-    tag=document.createElement("div");tag.className="supp";
-    row.querySelector(".sum").insertAdjacentElement("afterend",tag);
-  }
-  tag.innerHTML='<span class="pill b">已补充　归入 '+SUP[oi]+'</span>';
-}});
+  if(!tag){tag=document.createElement("div");tag.className="supp";
+    row.querySelector(".sum").insertAdjacentElement("afterend",tag);}
+  tag.innerHTML=sheetMode==="add"
+    ? '<span class="pill b">已补充　归入 '+SUP[oi]+'</span>'
+    : '<span class="pill a">已说明　'+WHY_OPTS[oi]+'</span>';
+}
+const SUP=["部件正字法 · 声旁干扰","语音工作记忆 · 序列保持不足","快速命名 · 提取速度偏慢"];
 
 function renderRecs(){
 $("#recBox").innerHTML=KIDS.map(function(k,i){
@@ -911,6 +928,8 @@ function confirmKid(i){
 /* ── 2 机器人 ── */
 ["包","阝","勹","口"].forEach(function(c){
   const d=document.createElement("div");d.className="pc";d.textContent=c;$("#tray").appendChild(d)});
+// 卡片插入卡槽的过渡需要单独的时长
+
 let bt=[];
 function at(m,f){bt.push(setTimeout(f,m))}
 function rst(){
@@ -919,6 +938,7 @@ function rst(){
   $("#bub").classList.remove("on");
   const r=$("#ring");r.style.transition="none";r.setAttribute("stroke-dashoffset","126");r.setAttribute("opacity",".45");
   r.setAttribute("stroke","#2F6FD0");$("#core").setAttribute("opacity",".3");
+  $("#slot").setAttribute("opacity",".18");$("#slot").setAttribute("fill","#2F6FD0");
   $("#rt").textContent="待播放";$("#hn").textContent="待播放";$("#et").textContent="待播放";
 }
 $("#reset").onclick=rst;
@@ -929,9 +949,12 @@ $("#play").onclick=function(){
   at(3100,function(){p[1].classList.add("up","no")});
   at(4100,function(){p[1].className="pc";$("#bubT").textContent="再听一次：包、抱、泡";
     $("#et").textContent="声旁干扰";$("#hn").innerHTML='1<small>次</small>'});
-  at(6000,function(){p[0].classList.add("up");r.setAttribute("stroke","#238A63");
-    $("#bubT").textContent="对了，放进托盘";$("#rt").innerHTML='4.2<small>秒</small>'});
-  at(7800,function(){$("#bub").classList.remove("on")});
+  at(6000,function(){p[0].classList.add("up");$("#bubT").textContent="对了，放进卡槽"});
+  at(6900,function(){p[0].classList.add("in");
+    $("#slot").setAttribute("opacity",".85");$("#slot").setAttribute("fill","#238A63")});
+  at(7500,function(){r.setAttribute("stroke","#238A63");
+    $("#rt").innerHTML='4.2<small>秒</small>'});
+  at(8600,function(){$("#bub").classList.remove("on")});
 };
 
 /* ── 3 园所端 ── */
@@ -997,6 +1020,11 @@ function drawChart(){
 }
 $("#flip").onclick=function(){
   const v=$("#vst"),no=v.querySelector(".tx").textContent==="有进展";
+  const ab=$("#actBtn");
+  if(ab){ab.textContent=no?"生成转介说明":"导出本阶段记录";
+    ab.onclick=function(){toast(no
+      ?"汇总剂量与错误模式，输出一页纸转介材料　（演示原型不产生文件）"
+      :"汇总本阶段练习记录与进度曲线，交园所留存　（演示原型不产生文件）")};}
   v.querySelector(".tx").textContent=no?"充分剂量下无进展":"有进展";
   v.querySelector(".ic").className="ic "+(no?"no":"ok");
   v.querySelector(".ic").innerHTML=no
@@ -1051,7 +1079,7 @@ $$("#evList .btn").forEach(function(b){b.onclick=function(){
 
 /* ── 6 检索 ── */
 const TXT=$("#notif").textContent;
-$("#auditRows").innerHTML=["风险","等级","诊断","评估","落后","不如"].map(function(w){
+$("#auditRows").innerHTML=["风险","等级","诊断","障碍","异常","落后"].map(function(w){
   return '<div class="arow"><span class="tk2"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M20 6L9 17l-5-5"/></svg></span>'
     +'“'+w+'”<span class="c num">'+(TXT.split(w).length-1)+' 处</span></div>'}).join("");
 
@@ -1063,8 +1091,9 @@ function toast(msg){
 }
 [["本学期过程材料","按学期汇总全班练习记录，导出为可直接提交检查的文档"],
  ["导出","导出本班本周过程材料"],
- ["去处理","进入该儿童档案，生成转介说明"],
+ ["去处理","进入该儿童档案，查看进展与判定"],
  ["练习记录","逐次列出 31 条练习的时间、任务与结果"],
+ ["导出本阶段记录","汇总本阶段练习记录与进度曲线，交园所留存"],
  ["生成转介说明","汇总剂量与错误模式，输出一页纸转介材料"]].forEach(function(p){
   $$(".btn").filter(function(b){return b.textContent.trim()===p[0]}).forEach(function(b){
     b.onclick=function(){toast(p[1]+"　（演示原型不产生文件）")};
