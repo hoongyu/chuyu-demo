@@ -1,0 +1,46 @@
+# 把 web/ 发到 GitHub Pages。
+#
+# 为什么是 GitHub Pages 而不是别家：微信内置浏览器把整个 *.pages.dev
+# 拦掉了，判定在域名层、与内容无关（星图项目踩过）。github.io 实测
+# 可以在微信里正常打开 —— 这个站的唯一用途就是发微信给团队成员看，
+# 所以落点没得选。Vercel、Netlify 的免费共享域名未实测，别想当然。
+#
+# 站点内容是单个自包含 HTML：零外部请求、零 CDN、零字体加载。
+# 因此没有构建步骤，upload 的就是 web/ 原样。
+#
+# 注意 GitHub Pages 没有 clean URL。本站只有一个 index.html，
+# 目录根可以直接访问；将来若加页面，站内链接要写全 .html。
+
+name: 发布到 GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/ghpages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ghpages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deploy
+        uses: actions/deploy-pages@v4
