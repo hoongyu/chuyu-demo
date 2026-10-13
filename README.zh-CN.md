@@ -37,3 +37,7 @@ web/index.html            站点全部内容
 ```
 
 源文件在另一个工作目录维护，本仓库的 `web/index.html` 由同步脚本覆盖，不要直接在这里改。
+
+## 许可证
+
+代码采用 [Apache License 2.0](LICENSE)。

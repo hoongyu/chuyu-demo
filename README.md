@@ -37,3 +37,7 @@ web/index.html            the whole site
 ```
 
 The source is maintained in a separate working directory. `web/index.html` in this repository is overwritten by a sync script, so do not edit it here.
+
+## License
+
+The code is licensed under the [Apache License 2.0](LICENSE).
