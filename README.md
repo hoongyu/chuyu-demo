@@ -1,37 +1,39 @@
-# 初语 · 产品演示原型
+**English** | [简体中文](README.zh-CN.md)
 
-面向学龄前的中文分层阅读支持系统，六个界面的交互演示。
+# Chuyu · product demo prototype
 
-线上：<https://hoongyu.github.io/chuyu-demo/>　（GitHub Pages，推 main 自动部署）
+Chuyu (初语) is a layered Chinese reading support system for preschool children. This repository holds an interactive demo of its six screens. The interface itself is in Chinese.
 
-## 这是什么
+Live: <https://hoongyu.github.io/chuyu-demo/> (GitHub Pages, deployed automatically on every push to `main`)
 
-六个界面按一周的真实流程排列，顺序本身就是流程：
+## What it shows
 
-| | 界面 | 看什么 |
+The six screens follow one real week, so their order is the workflow:
+
+| | Screen | What to look at |
 |---|---|---|
-| 1 | 教师端 | 三条摘要各点一次确认，右侧实时长出结构化记录 |
-| 2 | 儿童端 | 桌面训练机器人，语音提问加实体部件卡，无连续画面 |
-| 3 | 园所端 | 班级看板与过程材料导出 |
-| 4 | 儿童档案 | 十周曲线、反应性判定，以及关掉智能生成的对照开关 |
-| 5 | 可参考做法 | 不排序、不高亮、不预选，每条并列证据等级与局限 |
-| 6 | 家长端 | 每周通知，附对全文的即时检索 |
+| 1 | Teacher | Confirm three summaries with one click each; a structured record grows on the right in real time |
+| 2 | Child | A desktop training robot: spoken questions plus physical part cards, no continuous screen time |
+| 3 | Kindergarten | Class dashboard and export of process records |
+| 4 | Child profile | Ten-week curves, a responsiveness judgment, and a switch that turns automatic generation off for comparison |
+| 5 | Suggested practices | Not ranked, not highlighted, not preselected; each option sits next to its level of evidence and its limits |
+| 6 | Parents | A weekly notice with instant search over the full text |
 
-左右方向键翻页，地址栏 `#1` 到 `#6` 可直达某屏。
+Use the left and right arrow keys to move between screens, or jump straight to one with `#1` to `#6` in the address bar.
 
-**全部数据为模拟，非真实儿童。** 界面中的园所名与幼儿姓名均为虚构。
+**All data is simulated; no real children are involved.** The kindergarten and child names on screen are fictional.
 
-## 工程约束
+## Engineering constraints
 
-- 单个自包含 HTML，**零外部请求、零 CDN、零字体加载、零浏览器存储**，约 61 KB
-- `file://` 双击打开与 `http://` 托管访问行为一致，断网可跑
-- 手机与桌面均适配
+- One self-contained HTML file, about 61 KB, with **no external requests, no CDN, no web fonts and no browser storage**
+- Behaves the same opened by double click (`file://`) or served over `http://`, and works offline
+- Fits both phones and desktops
 
-## 目录
+## Layout
 
 ```
-web/index.html            站点全部内容
-.github/workflows/        推 main 自动发布到 Pages
+web/index.html            the whole site
+.github/workflows/        publishes main to Pages
 ```
 
-源文件在另一个工作目录维护，本仓库的 `web/index.html` 由同步脚本覆盖，不要直接在这里改。
+The source is maintained in a separate working directory. `web/index.html` in this repository is overwritten by a sync script, so do not edit it here.
